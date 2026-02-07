@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        /* TASARIM AYNI */
+        body { margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; background-color: #f17e7e; font-family: 'Segoe UI', sans-serif; overflow: hidden; text-align: center; }
+        
+        #main-image { 
+            max-width: 250px; 
+            max-height: 300px; 
+            border-radius: 15px; 
+            margin-bottom: 20px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            transition: transform 0.2s; 
+        }
+        
+        h1 { color: #be1a1a; font-size: 2rem; margin-bottom: 30px; padding: 0 20px; min-height: 80px; display: flex; align-items: center; justify-content: center;}
+        .buttons { display: flex; gap: 20px; align-items: center; justify-content: center; }
+        button { padding: 15px 30px; font-size: 1.2rem; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; transition: all 0.1s ease; color: white; }
+        #yes-btn { background-color: #2ed573; box-shadow: 0 4px 10px rgba(46, 213, 115, 0.4); }
+        #no-btn { background-color: #ff4757; box-shadow: 0 4px 10px rgba(255, 71, 87, 0.4); }
+        
+        #game-overlay { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000; background: rgba(255, 255, 255, 0.95); padding: 20px; border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.3); animation: shake 0.5s; }
+        #game-overlay img { width: 180px; height: auto; display: block; margin: 0 auto 10px auto; border-radius: 10px; }
+        #game-overlay h2 { color: #d63031; font-size: 3rem; margin: 0; text-transform: uppercase; font-weight: 900; text-shadow: 2px 2px 0px #fff; }
+        #secret-btn { position: absolute; bottom: 20px; right: 20px; font-size: 24px; background: none; border: none; cursor: pointer; opacity: 0.3; }
+        .tomato { position: absolute; width: 80px; cursor: pointer; z-index: 1001; transition: transform 0.1s; }
+        .tomato:active { transform: scale(0.8); }
+
+        @keyframes shake {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            25% { transform: translate(-52%, -50%) rotate(-5deg); }
+            50% { transform: translate(-48%, -50%) rotate(5deg); }
+            75% { transform: translate(-52%, -50%) rotate(-5deg); }
+            100% { transform: translate(-50%, -50%) rotate(0deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <img id="main-image" src="question.jpg" alt="Soru Resmi">
+    
+    <h1 id="main-text">Will you be my Valentine?</h1>
+
+    <div class="buttons">
+        <button id="yes-btn" onclick="sayYes()">Yes</button>
+        <button id="no-btn" onclick="growYes()">No</button>
+    </div>
+
+    <button id="secret-btn" onclick="startEasterEgg()">🐱</button>
+
+    <div id="game-overlay">
+        <img src="think-fast.jpg" alt="Dikkat!"> 
+        <h2>THINK FAST!</h2>
+    </div>
+
+    <script>
+        let yesBtn = document.getElementById('yes-btn');
+        let noBtn = document.getElementById('no-btn');
+        let mainImg = document.getElementById('main-image');
+        let mainText = document.getElementById('main-text');
+        
+        let currentFontSize = 1.2; 
+        let currentPadding = 15;
+        let clickCount = 0; 
+
+        // --- RESİM LİSTESİ (5 Tane) ---
+        const noImages = [
+            "no1.jpg", 
+            "no2.jpg", 
+            "no3.jpg", 
+            "no4.jpg", 
+            "no5.jpg"
+        ];
+
+        // --- METİN LİSTESİ (Düzeltilmiş İngilizce) ---
+        const noTexts = [
+            "Huh? Can you say that again?", 
+            "Wait, why?? :(", 
+            "No no, I just got something in my eye... I'm just waiting for your answer.", 
+            "Okay, let's be serious. Tell me the answer.", 
+            "Oh, you need to say that again, I was trying to close my eyes.", 
+            "I'm waiting...", 
+            "Please, can you make it fast?", 
+            "Hehehehe I'm laughing because I know you, you'll say yes.", 
+            "Hey, can you hear me?", 
+            "Pleaseee just say Yes, so we can eat cake muhehehe 🍰", 
+            "PLEASEEE!", 
+            "JUST SAY YES I'M WAITINGGGGGG!"
+        ];
+
+        function growYes() {
+            // 1. Butonu Büyüt
+            currentFontSize += 0.5;
+            currentPadding += 5;
+            yesBtn.style.fontSize = currentFontSize + "rem";
+            yesBtn.style.padding = currentPadding + "px " + (currentPadding * 2) + "px";
+
+            // 2. Resim Değişimi (5. resimde durur)
+            if (clickCount < noImages.length) {
+                mainImg.src = noImages[clickCount];
+            }
+
+            // 3. Yazı Değişimi (Liste bitene kadar devam eder)
+            if (clickCount < noTexts.length) {
+                mainText.innerHTML = noTexts[clickCount];
+            }
+
+            // Sayacı artır
+            clickCount++;
+        }
+
+        function sayYes() {
+            mainText.innerHTML = "I KNEW IT from the first moment I LOVE YOU❤️❤️❤️ ";
+            yesBtn.style.display = "none";
+            noBtn.style.display = "none";
+            document.getElementById('secret-btn').style.display = "none";
+            mainImg.src = "celebration.gif"; 
+            mainImg.style.maxWidth = "90%";
+        }
+
+        function startEasterEgg() {
+            let overlay = document.getElementById('game-overlay');
+            overlay.style.display = "block";
+            setTimeout(() => { overlay.style.display = "none"; }, 1500);
+            for (let i = 0; i < 5; i++) { setTimeout(createTomato, i * 200); }
+        }
+
+        function createTomato() {
+            let tomato = document.createElement("img");
+            tomato.src = "tomato.jpg"; 
+            tomato.className = "tomato";
+            let maxX = window.innerWidth - 100;
+            let maxY = window.innerHeight - 100;
+            tomato.style.left = Math.random() * maxX + "px";
+            tomato.style.top = Math.random() * maxY + "px";
+            tomato.onclick = function() { this.remove(); };
+            document.body.appendChild(tomato);
+        }
+    </script>
+</body>
+</html>
